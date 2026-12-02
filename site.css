@@ -1,0 +1,37 @@
+/* Sonelire's reading pages (Help, Privacy and Terms): the app's "Calm clarity" look for long text.
+   The landing page loads this too, for the fonts, colours, header, buttons and footer, and lays itself out in landing.css. */
+/* SIL Andika 7.000, unmodified, under the SIL Open Font License (assets/fonts/andika/OFL.txt). */
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(assets/fonts/andika/Andika-Regular.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(assets/fonts/andika/Andika-Bold.woff2) format("woff2")}
+:root{color-scheme:light;--canvas:#F4F6F8;--paper:#fff;--ink:#22324A;--muted:#55687A;--blue:#48637A;--blue-dark:#344A5E;--mist:#E9EFF4;--line:#D7E0E8;--focus:#8B5D35;
+  --radius:22px;--ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--letter:Andika,"Century Gothic",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.6 var(--letter);-webkit-text-size-adjust:100%}
+a{color:var(--blue-dark);text-underline-offset:.15em}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--ui);line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4vw,2.5rem);margin:0 0 .6em}
+h2{font-size:1.45rem;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+h1,h2,h3,h4,h5,h6{scroll-margin-top:16px}
+.skip{position:absolute;left:12px;top:-100px;background:var(--paper);padding:10px 14px;border-radius:10px}.skip:focus{top:12px}
+.page{width:min(760px,calc(100% - 40px));margin-inline:auto}
+.site-top{background:var(--paper);border-bottom:1px solid var(--line)}
+.site-top .page{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.site-top img{display:block;width:min(190px,45vw);height:auto}
+.button{display:inline-block;background:var(--blue);color:#fff;font:600 1rem/1 var(--ui);text-decoration:none;padding:13px 20px;border-radius:999px}
+.button:hover{background:var(--blue-dark)}
+main{padding-block:28px 48px}
+article,section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,40px);margin-bottom:24px}
+article>h1:first-child,section>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.table-scroll{overflow-x:auto;margin:1em 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--mist);font-family:var(--ui)}
+code{font-size:.9em;background:var(--mist);padding:1px 5px;border-radius:5px}
+.notice{background:#FBF1E6;border:1px solid #E8D2AB;color:#6E542D;border-radius:14px;padding:12px 16px}
+.site-foot{color:var(--muted);font-size:.9rem;padding-block:0 32px}
+/* The Privacy and Terms pages. */
+.effective{color:var(--muted)}
+.site-foot nav a{white-space:nowrap}
+.site-foot a[aria-current]{text-decoration:none;color:var(--ink)}

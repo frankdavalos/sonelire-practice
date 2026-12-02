@@ -1,0 +1,62 @@
+{
+  "about": "Sound pictures: one keyword picture per letter sound, grouped into Sound levels (CONTEXT.md). The one source for the app (sound-pictures.js), the image brief (docs/prototypes/sound-pictures/IMAGE_SPEC.md) and scripts/prepare_sound_pictures.py. Each picture's image is assets/sound-pictures/<id>.png. 'marked' wraps the letters that make the sound in [ ]; 'subject' is what the image shows.",
+  "version": 1,
+  "levels": [
+    { "level": 1, "name": "First sounds", "for": "Starting out, about ages 3 to 5", "summary": "One picture per letter: its most common sound. Vowels use their short sound." },
+    { "level": 2, "name": "Long and soft sounds", "for": "Knows most first sounds, about ages 5 to 6", "summary": "Adds vowels that say their name and the soft c and g." },
+    { "level": 3, "name": "Bossy r and y", "for": "Starting to read words, about ages 6 to 7", "summary": "Adds r-controlled vowels, the aw sound and y as a vowel; the picture shows which letters make the sound." }
+  ],
+  "pictures": [
+    { "id": "a-short-apple", "letter": "a", "level": 1, "sound": "short a", "ipa": "æ", "word": "apple", "marked": "[a]pple", "subject": "one shiny red apple with a short brown stem and one green leaf" },
+    { "id": "b-bus", "letter": "b", "level": 1, "sound": "b", "ipa": "b", "word": "bus", "marked": "[b]us", "subject": "a friendly yellow school bus seen from the side, three windows" },
+    { "id": "c-hard-cat", "letter": "c", "level": 1, "sound": "hard c", "ipa": "k", "word": "cat", "marked": "[c]at", "subject": "a sitting orange tabby cat facing forward" },
+    { "id": "d-dog", "letter": "d", "level": 1, "sound": "d", "ipa": "d", "word": "dog", "marked": "[d]og", "subject": "a sitting brown puppy with floppy ears, facing forward" },
+    { "id": "e-short-egg", "letter": "e", "level": 1, "sound": "short e", "ipa": "ɛ", "word": "egg", "marked": "[e]gg", "subject": "one whole white hen's egg, upright, in its shell (not cracked, not cooked)" },
+    { "id": "f-fish", "letter": "f", "level": 1, "sound": "f", "ipa": "f", "word": "fish", "marked": "[f]ish", "subject": "one orange fish swimming to the right, no water scene" },
+    { "id": "g-hard-goat", "letter": "g", "level": 1, "sound": "hard g", "ipa": "ɡ", "word": "goat", "marked": "[g]oat", "subject": "a white goat with small horns standing side-on" },
+    { "id": "h-hat", "letter": "h", "level": 1, "sound": "h", "ipa": "h", "word": "hat", "marked": "[h]at", "subject": "a round straw sun hat with a blue ribbon" },
+    { "id": "i-short-igloo", "letter": "i", "level": 1, "sound": "short i", "ipa": "ɪ", "word": "igloo", "marked": "[i]gloo", "subject": "a white snow-block igloo with a dark round doorway" },
+    { "id": "j-juice", "letter": "j", "level": 1, "sound": "j", "ipa": "dʒ", "word": "juice", "marked": "[j]uice", "subject": "a clear glass of orange juice with a striped straw" },
+    { "id": "k-kite", "letter": "k", "level": 1, "sound": "k", "ipa": "k", "word": "kite", "marked": "[k]ite", "subject": "a diamond-shaped kite with a bow-tied tail, flying" },
+    { "id": "l-lemon", "letter": "l", "level": 1, "sound": "l", "ipa": "l", "word": "lemon", "marked": "[l]emon", "subject": "one whole yellow lemon with a small leaf" },
+    { "id": "m-moon", "letter": "m", "level": 1, "sound": "m", "ipa": "m", "word": "moon", "marked": "[m]oon", "subject": "a pale yellow crescent moon (no face)" },
+    { "id": "n-nest", "letter": "n", "level": 1, "sound": "n", "ipa": "n", "word": "nest", "marked": "[n]est", "subject": "a small brown bird's nest holding three whole cream eggs, seen slightly from above" },
+    { "id": "o-short-octopus", "letter": "o", "level": 1, "sound": "short o", "ipa": "ɒ / ɑ", "word": "octopus", "marked": "[o]ctopus", "subject": "a purple octopus with eight curly arms, smiling", "accent": "Short o is /ɑ/ in most US speech and /ɒ/ in UK and Australian speech; both count as short o." },
+    { "id": "p-pig", "letter": "p", "level": 1, "sound": "p", "ipa": "p", "word": "pig", "marked": "[p]ig", "subject": "a pink pig standing side-on with a curly tail" },
+    { "id": "q-queen", "letter": "q", "level": 1, "sound": "qu", "ipa": "kw", "word": "queen", "marked": "[qu]een", "subject": "a smiling queen with a gold crown, head and shoulders" },
+    { "id": "r-rabbit", "letter": "r", "level": 1, "sound": "r", "ipa": "ɹ", "word": "rabbit", "marked": "[r]abbit", "subject": "a grey rabbit sitting side-on with long upright ears" },
+    { "id": "s-sun", "letter": "s", "level": 1, "sound": "s", "ipa": "s", "word": "sun", "marked": "[s]un", "subject": "a round yellow sun with short rays (no face)" },
+    { "id": "t-tiger", "letter": "t", "level": 1, "sound": "t", "ipa": "t", "word": "tiger", "marked": "[t]iger", "subject": "an orange striped tiger cub sitting, facing forward" },
+    { "id": "u-short-umbrella", "letter": "u", "level": 1, "sound": "short u", "ipa": "ʌ", "word": "umbrella", "marked": "[u]mbrella", "subject": "an open red umbrella with a curved handle, no rain" },
+    { "id": "v-van", "letter": "v", "level": 1, "sound": "v", "ipa": "v", "word": "van", "marked": "[v]an", "subject": "a small blue van seen from the side" },
+    { "id": "w-web", "letter": "w", "level": 1, "sound": "w", "ipa": "w", "word": "web", "marked": "[w]eb", "subject": "a round spider web with one small friendly spider" },
+    { "id": "x-fox", "letter": "x", "level": 1, "sound": "x (ks)", "ipa": "ks", "word": "fox", "marked": "fo[x]", "subject": "an orange fox sitting side-on with a bushy white-tipped tail", "note": "x is the one letter whose keyword sound comes at the end: very few words start with the /ks/ sound, and x-ray starts with the letter name." },
+    { "id": "y-yoyo", "letter": "y", "level": 1, "sound": "y", "ipa": "j", "word": "yo-yo", "marked": "[y]o-yo", "subject": "a red yo-yo hanging from its string" },
+    { "id": "z-zebra", "letter": "z", "level": 1, "sound": "z", "ipa": "z", "word": "zebra", "marked": "[z]ebra", "subject": "a zebra standing side-on" },
+
+    { "id": "a-long-acorn", "letter": "a", "level": 2, "sound": "long a", "ipa": "eɪ", "word": "acorn", "marked": "[a]corn", "subject": "one brown acorn standing upright, with a rough textured cap and a short stem on top, no leaf", "note": "Replaced apron (2026-11-30): children could not tell what the apron was." },
+    { "id": "e-long-eagle", "letter": "e", "level": 2, "sound": "long e", "ipa": "iː", "word": "eagle", "marked": "[ea]gle", "subject": "a brown eagle with a white head, perched, side-on" },
+    { "id": "i-long-icecream", "letter": "i", "level": 2, "sound": "long i", "ipa": "aɪ", "word": "ice cream", "marked": "[i]ce cream", "subject": "one scoop of pink ice cream in a cone" },
+    { "id": "o-long-bone", "letter": "o", "level": 2, "sound": "long o", "ipa": "oʊ / əʊ", "word": "bone", "marked": "b[o]n[e]", "subject": "a cartoon dog bone, white, lying flat", "note": "Few picturable words start with long o, so the sound is in the middle (o_e)." },
+    { "id": "u-long-unicorn", "letter": "u", "level": 2, "sound": "long u", "ipa": "juː", "word": "unicorn", "marked": "[u]nicorn", "subject": "a white unicorn with a gold horn standing side-on" },
+    { "id": "c-soft-pencil", "letter": "c", "level": 2, "sound": "soft c", "ipa": "s", "word": "pencil", "marked": "pen[c]il", "subject": "one yellow pencil lying diagonally, a sharpened wooden tip with a dark point, a pink eraser in a silver band", "note": "Replaced circle (2026-11-30), which looked like the letter O. Words that start with soft c (cereal, celery, city) get named something else, so the sound is in the middle, as in fox." },
+    { "id": "g-soft-giraffe", "letter": "g", "level": 2, "sound": "soft g", "ipa": "dʒ", "word": "giraffe", "marked": "[g]iraffe", "subject": "a giraffe standing side-on, whole body visible" },
+
+    { "id": "a-ar-car", "letter": "a", "level": 3, "sound": "ar", "ipa": "ɑːr", "word": "car", "marked": "c[ar]", "subject": "a small red car seen from the side" },
+    { "id": "a-aw-ball", "letter": "a", "level": 3, "sound": "aw", "ipa": "ɔː", "word": "ball", "marked": "b[a]ll", "subject": "a red and blue beach ball (not a soccer ball)", "accent": "Many US speakers say ball with the same vowel as father; teach it the way your family says it." },
+    { "id": "i-ir-bird", "letter": "i", "level": 3, "sound": "ir", "ipa": "ɜːr", "word": "bird", "marked": "b[ir]d", "subject": "a small blue songbird perched, side-on" },
+    { "id": "o-or-fork", "letter": "o", "level": 3, "sound": "or", "ipa": "ɔːr", "word": "fork", "marked": "f[or]k", "subject": "one silver dinner fork, upright" },
+    { "id": "u-ur-turtle", "letter": "u", "level": 3, "sound": "ur", "ipa": "ɜːr", "word": "turtle", "marked": "t[ur]tle", "subject": "a green turtle walking side-on with a patterned shell" },
+    { "id": "y-long-i-fly", "letter": "y", "level": 3, "sound": "y says i", "ipa": "aɪ", "word": "fly", "marked": "fl[y]", "subject": "a small friendly housefly with clear wings, top view" },
+    { "id": "y-long-e-baby", "letter": "y", "level": 3, "sound": "y says e", "ipa": "i", "word": "baby", "marked": "bab[y]", "subject": "a smiling baby sitting up in a nappy/diaper" }
+  ],
+  "leftOut": [
+    { "sound": "schwa (about, sofa)", "why": "Only happens in unstressed syllables, changes with the word and the speaker, and cannot be shown with one picture. Children pick it up from reading whole words." },
+    { "sound": "broad a (father, bath, grass)", "why": "Strongly accent dependent: bath and grass have it in southern England but short a in the US." },
+    { "sound": "o after w (wasp, watch)", "why": "Rare, spelling-driven and accent dependent." },
+    { "sound": "air (care, area)", "why": "Better taught later as the 'are' and 'air' letter teams than as a sound of a." },
+    { "sound": "er (her)", "why": "Same sound as ir and ur, and no clear picture word; bird and turtle teach it." },
+    { "sound": "two-letter teams (sh, ch, th, ng, oo, ee)", "why": "They belong to letter pairs, not single letters; a possible later Letter teams deck." },
+    { "sound": "s says z (is, has)", "why": "No picturable keyword." }
+  ]
+}

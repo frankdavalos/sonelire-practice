@@ -1,0 +1,212 @@
+/* Sonelire's landing page (index.html): a scroll story that shows the app at work. Loaded after site.css, which gives it
+   the fonts, the core colours, the header, the buttons and the footer; the rules here that name bare elements undo
+   site.css's reading-page cards for this page only. Motion is in landing.js; without it, or with reduced motion, everything is simply there. */
+:root{--mist-2:#EEF3F7;--teal:#7CA7A2;--teal-dark:#3D6B66;--sea:#DDEAE5;--apricot:#E6B88A;--weak:#F7E7D7;--weak-line:#B98157;--rose:#EAC3B7; /* the app's palette (sonelire-practice.html) */
+  --bezel:#1B2536;--dim:#7C8A9B; /* --dim: words not yet lit, still 3:1 on the canvas */
+  --ease:cubic-bezier(.2,.7,.2,1);--shadow:0 30px 60px -30px rgba(34,50,74,.35),0 10px 20px -12px rgba(34,50,74,.18)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{padding:0}
+section{background:none;border:0;border-radius:0;padding:0;margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.022em;margin:0;padding:0;border:0;text-wrap:balance}
+h1{font-size:inherit}
+h2{font-size:clamp(2rem,4.4vw,3.5rem);font-weight:720}
+p{margin:0}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.centered{text-align:center;display:flex;flex-direction:column;align-items:center}
+.centered>*+*{margin-top:20px}
+.display{display:block;font-size:clamp(2.7rem,7.4vw,5.6rem);font-weight:750}
+.lead{font-size:clamp(1.1rem,1.55vw,1.32rem);line-height:1.55;color:var(--muted);max-width:34em}
+.eyebrow{font:700 .78rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:.7em}
+.eyebrow::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--apricot)}
+.caption,.fine{font-size:.92rem;color:var(--muted)}
+.fine{max-width:34em}
+.ico{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.button{transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.button:hover{transform:translateY(-1px);box-shadow:0 10px 20px -10px rgba(34,50,74,.5)}
+.button.lg{font-size:1.1rem;padding:17px 28px}
+.button.sm{font-size:.88rem;padding:10px 15px}
+.quiet{font:600 1rem var(--ui);text-decoration:none}.quiet:hover{text-decoration:underline}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:center}
+.site-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.site-top img{width:min(170px,42vw)}
+.site-foot{padding-block:8px 40px;text-align:center}
+
+/* Entrances. The transitions sit on the arrived state only, so nothing fades out when landing.js first hides it. */
+.js .reveal{opacity:0;transform:translateY(30px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.js .rise{animation:rise 1s var(--ease) both;animation-delay:calc(var(--i,0)*110ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+
+/* The iPad and the phone that frame the screenshots (assets/landing/, from scripts/capture_landing_screens.py) */
+.ipad{margin:0;background:var(--bezel);padding:2%;border-radius:3.6%/5.1%;box-shadow:inset 0 0 0 1.5px #3B4B63,var(--shadow)}
+.ipad-screen{position:relative;aspect-ratio:1180/820;border-radius:2%/2.9%;overflow:hidden;background:var(--canvas)}
+.ipad-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ipad-screen.stack img{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.ipad-screen.stack img.on{opacity:1;transform:none}
+.phone{margin:0;background:var(--bezel);padding:1.5%;border-radius:15%/7.6%;box-shadow:inset 0 0 0 1px #3B4B63,var(--shadow)}
+.phone-screen{aspect-ratio:390/760;border-radius:13.8%/7%;overflow:hidden;background:var(--canvas)}
+.phone-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.duo{position:relative;padding:0 8% 9% 0}
+.duo .phone{position:absolute;right:0;bottom:0;width:27%}
+.js .duo .phone{transform:translate(40%,12%) rotate(6deg);opacity:0}
+.js .duo.in .phone{transform:none;opacity:1;transition:transform 1.1s var(--ease) .35s,opacity .8s var(--ease) .35s}
+
+/* The pill that follows the reader once the hero has gone by */
+.pill{position:fixed;left:50%;top:12px;z-index:30;transform:translate(-50%,-140%);display:flex;align-items:center;gap:6px;width:min(880px,calc(100% - 24px));
+  background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(16px);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 22px;
+  box-shadow:0 14px 30px -18px rgba(34,50,74,.4);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.pill.show{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+.pill-name{font:750 1.05rem var(--ui);letter-spacing:-.02em;margin-right:auto}
+.pill-links{display:flex;gap:2px}
+.pill-links a{font:600 .86rem var(--ui);text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:999px}
+.pill-links a:hover{background:var(--mist);color:var(--ink)}
+
+/* Hero */
+.hero{padding-top:clamp(40px,7vw,88px);overflow:hidden}
+.hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.hero-name{display:block;font:700 clamp(1.15rem,2vw,1.5rem)/1 var(--ui);letter-spacing:-.01em;color:var(--blue);margin-bottom:.9em}
+.promise{display:inline-flex;align-items:center;gap:.55em;font:600 .95rem var(--ui);color:var(--blue-dark);background:var(--mist);border-radius:999px;padding:9px 16px}
+/* The stage keeps a gutter of at least 7vw each side: the letter tiles hang up to 5.5% of its width outside it, and the hero clips at the page edge. */
+.hero-stage{--p:0;position:relative;width:min(1040px,calc(100% - 2*max(20px,7vw)));margin:clamp(36px,6vw,72px) auto 0;padding-bottom:clamp(40px,7vw,96px)}
+.hero-stage::before{content:"";position:absolute;inset:-12% -18% 8%;background:radial-gradient(50% 55% at 50% 45%,var(--sea),transparent 72%);z-index:-1}
+.hero-ipad{transform:translateY(calc((1 - var(--p))*34px)) scale(calc(.9 + var(--p)*.1));transform-origin:50% 0;will-change:transform}
+.sun{position:absolute;right:-3%;top:-7%;width:20%;aspect-ratio:1;border-radius:50%;background:var(--apricot);opacity:.85;z-index:-1;transform:translateY(calc(var(--p)*-50px))}
+.tile{position:absolute;display:grid;place-items:center;width:clamp(48px,7.4vw,92px);aspect-ratio:1;border-radius:22%;font:400 clamp(1.7rem,4.2vw,3.4rem)/1 var(--letter);
+  border:2px solid rgba(34,50,74,.14);box-shadow:0 18px 28px -18px rgba(34,50,74,.5);z-index:2;transform:translateY(calc(var(--p)*var(--d)*1px)) rotate(var(--r));animation:bob 6s ease-in-out infinite;animation-delay:var(--w,0s)}
+@keyframes bob{50%{margin-top:-10px}}
+.t1{left:-5%;top:10%;background:var(--rose);--r:-9deg;--d:-90}
+.t2{left:-2.5%;top:62%;background:var(--paper);--r:7deg;--d:-150;--w:-2s}
+.t3{right:-5.5%;top:34%;background:var(--sea);--r:10deg;--d:-120;--w:-1s}
+.t4{right:-2%;top:76%;background:var(--weak);--r:-6deg;--d:-60;--w:-3s}
+.t5{left:7%;top:-8%;background:var(--mist);--r:5deg;--d:-40;--w:-4s}
+
+/* The statement lights up word by word */
+.statement{padding-block:clamp(80px,13vw,190px)}
+.statement-text{font:720 clamp(1.8rem,4.6vw,3.7rem)/1.16 var(--ui);letter-spacing:-.025em;max-width:19em;margin-inline:auto;text-wrap:balance}
+.js .statement-text span{color:var(--dim);transition:color .35s}
+.js .statement-text span.lit{color:var(--ink)}
+
+/* How it works: the steps scroll past a pinned iPad */
+.chapter-head{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.story-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.story-steps{list-style:none;margin:0;padding:0}
+.story-steps li{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.step{display:flex;flex-direction:column;gap:14px;border-left:3px solid var(--line);padding:6px 0 6px 24px;transition:border-color .5s}
+.story-steps li.on .step{border-color:var(--teal)}
+.story-steps h3{font-size:clamp(1.6rem,2.8vw,2.3rem)}
+.story-steps p{color:var(--muted);font-size:1.1rem}
+.num{font:700 .8rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-dark)}
+.story-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.story-dots{display:flex;gap:8px;justify-content:center}
+.story-dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .4s var(--ease),background .4s}
+.story-dots i.on{width:30px;background:var(--blue)}
+.ipad.inline{display:none;margin-top:12px}
+
+/* Chapters */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.chapter{padding-block:clamp(72px,11vw,150px)}
+.chapter-copy>*+*{margin-top:18px}
+.tint{background:linear-gradient(var(--canvas),var(--sea) 18%,var(--sea) 82%,var(--canvas))}
+.dark{background:var(--ink);color:#F4F6F8}
+.dark .lead,.dark .eyebrow{color:#C2CFDB}
+.closing{padding-block:clamp(72px,10vw,130px)}
+.closing img{width:200px}
+
+/* Progress: a ring, a letter grid and a step chart replay the example Checks (assets/landing/example-checks.json) */
+.pw,.pic{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.4vw,30px);box-shadow:var(--shadow);text-align:left}
+.pw-head{display:flex;gap:18px;align-items:center;background:var(--mist-2);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.pw-ring{position:relative;width:96px;height:96px;flex:none;display:grid;place-items:center}
+.pw-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.pw-ring circle{fill:none;stroke-width:10}
+.pw-track{stroke:#DCE5EC}
+.pw-arc{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
+.pw-num{font:750 1.9rem/1 var(--ui);letter-spacing:-.03em;display:block;text-align:center;font-variant-numeric:tabular-nums}
+.pw-of{font-size:.72rem;color:var(--muted);display:block;text-align:center}
+.pw-change{font:700 1.02rem/1.3 var(--ui);color:var(--teal-dark)}
+.pw-counts{color:var(--muted);font-size:.95rem}
+.pw-grid{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:14px}
+.pw-cell{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);font:400 clamp(.8rem,1.5vw,1.1rem)/1 var(--letter);
+  transition:background .5s,border-color .5s;transition-delay:calc(var(--n)*28ms)}
+.pw-cell.c{background:var(--sea);border-color:var(--teal)}
+.pw-cell.x{background:var(--weak);border-color:var(--weak-line)}
+.pw-cell.win{animation:pop .7s var(--ease) both;animation-delay:calc(var(--n)*28ms + 250ms)}
+@keyframes pop{40%{transform:scale(1.28) rotate(-4deg);box-shadow:0 8px 16px -8px rgba(61,107,102,.6)}}
+.pw-chart{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.pw-chart text{font:500 9px var(--ui);fill:var(--muted)}
+.pw-seg{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease)}
+.pw-dot{fill:var(--blue);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s var(--ease) .6s}
+.pw-chart .pw-val{font-weight:700;fill:var(--ink);opacity:0;transition:opacity .4s .7s}
+.pw-seg.on{stroke-dashoffset:0}.pw-dot.on{transform:none}.pw-chart .pw-val.on{opacity:1}
+.pw-steps{display:flex;gap:6px;margin-top:10px;background:var(--mist-2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.pw-steps button{flex:1;border:1px solid transparent;background:none;border-radius:10px;padding:8px 6px;font:600 .88rem/1.2 var(--ui);color:var(--muted);cursor:pointer}
+.pw-steps button[aria-pressed=true]{background:var(--paper);border-color:var(--ink);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px,8vw,110px)}
+.stat{border-top:1px solid var(--line);padding-top:18px}
+.stat b{display:block;font:750 clamp(3rem,6.4vw,5rem)/1 var(--ui);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);display:block;margin-top:8px;max-width:14em}
+
+/* Pictures: the app's own word list and pictures (sound-pictures.json), one letter at a time */
+[data-widget=pictures]{width:min(760px,100%);margin-inline:auto}
+.pic{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;align-items:center}
+.pic-letter{font:400 clamp(5rem,15vw,10.5rem)/1.05 var(--letter);text-align:center;color:var(--ink)}
+.pic-art{text-align:center}
+.pic-art img{display:block;width:min(240px,82%);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:var(--sea)}
+.pic-word{font:400 clamp(1.4rem,3vw,2rem)/1.2 var(--letter);color:var(--muted);margin-top:8px}
+.pic-word b{color:var(--ink);border-bottom:4px solid var(--apricot)}
+.pic-letter,.pic-art{transition:opacity .22s,transform .35s var(--ease)}
+.pic.swap .pic-letter{opacity:0;transform:translateX(-16px)}.pic.swap .pic-art{opacity:0;transform:translateX(16px) scale(.94)}
+.pic-strip{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.pic-strip button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font:400 1rem/1 var(--letter);color:var(--ink);cursor:pointer;padding:0;transition:background .2s,color .2s,transform .2s}
+.pic-strip button:hover{transform:translateY(-2px)}
+.pic-strip button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.levels{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(860px,100%)}
+.levels li{background:rgba(255,255,255,.7);border:1px solid rgba(124,167,162,.5);border-radius:18px;padding:16px 18px;text-align:left}
+.levels b{display:block;font:700 1.02rem var(--ui)}.levels span{color:var(--muted);font-size:.94rem}
+
+/* Companion: three steps down a dashed line */
+.flow{list-style:none;margin:28px 0 0;padding:0;display:grid}
+.flow li{display:flex;gap:16px;align-items:flex-start;padding-bottom:22px;position:relative}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;border-left:2px dashed var(--teal)}
+.flow i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sea);border:1.5px solid var(--teal);display:grid;place-items:center;font:700 .95rem var(--ui);font-style:normal;color:var(--teal-dark)}
+.flow span{color:var(--muted);padding-top:4px}.flow b{color:var(--ink);font-family:var(--ui)}
+
+/* Privacy: four facts whose icons draw themselves */
+.facts{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;text-align:left}
+.facts li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.facts .ico{width:34px;height:34px;color:var(--apricot)}
+.facts b{font:700 1.08rem var(--ui)}.facts span{color:#C2CFDB;font-size:.95rem}
+.js .draw *{stroke-dasharray:1;stroke-dashoffset:1}
+.js .in .draw *{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--ease) calc(var(--i,0)*90ms + .3s)}
+
+@media (max-width:860px){
+  .split,.split.flip,.story-grid{grid-template-columns:1fr}
+  .split.flip>.chapter-copy{order:-1}
+  .pill-links{display:none}
+  .tile.t2,.tile.t4,.tile.t5{display:none}
+  .story-pin{display:none}.ipad.inline{display:block}
+  .story-steps li{min-height:0;padding-block:36px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .levels{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .pic{gap:6px 10px}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  .facts{grid-template-columns:1fr}
+  .pw-head{gap:12px;padding:12px}.pw-ring{width:76px;height:76px}.pw-num{font-size:1.5rem}
+  .pw-grid{gap:4px}.pw-cell{border-radius:6px}
+  .pic-strip button{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .duo .phone{opacity:1;transform:none}
+  .js .statement-text span{color:var(--ink)}
+  .js .draw *{stroke-dashoffset:0}
+  .hero-ipad{transform:none}
+}

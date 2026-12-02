@@ -1,0 +1,8 @@
+{
+  "about": "The example the landing page tells: one Learner's three Checks of uppercase letter names. One Mark per letter A to Z (c Correct, i Incorrect, n Unsure). The one source for the page's progress picture (landing.js) and for its screenshots of the app (scripts/capture_landing_screens.py).",
+  "checks": [
+    {"date": "2026-11-03", "marks": "cciccicnciccicincicicncici"},
+    {"date": "2026-11-12", "marks": "cccccicccicciccccicccncicc"},
+    {"date": "2026-11-24", "marks": "ccccccccccccicccccccccicnc"}
+  ]
+}

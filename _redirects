@@ -1,0 +1,2 @@
+# Cloudflare reads this as configuration (wrangler.jsonc has html_handling "none", so / does not find index.html by itself).
+/ /index.html 200
